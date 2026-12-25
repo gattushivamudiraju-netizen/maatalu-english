@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maatalu English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@500;700&family=Noto+Sans+Telugu:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#08201f);--ink:light-dark(#13201f,#e9f2f0);--mut:light-dark(#4f6260,#9fb6b3);
+--teal:#0b4f4a;--teal2:light-dark(#e3f1ef,#0f3532);--gold:#ffb627;--gold2:light-dark(#fff3d6,#3a2f12);
+--line:light-dark(#dbe6e4,#1d4643);--card:light-dark(#f4f8f7,#0d2c2a);--red:light-dark(#c0392b,#ff8a7a);--ok:light-dark(#137a4b,#6fdca6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans Telugu",system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+.te{font-family:"Noto Sans Telugu","Baloo Tammudu 2",sans-serif}
+h1,h2,h3{font-family:"Baloo Tammudu 2",Inter,sans-serif;line-height:1.05;margin:0}
+button,input,textarea,select{font:inherit;font-size:16px;color:inherit}
+button{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;background:var(--teal2);color:var(--ink);font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.pri{background:var(--teal);color:#fff}
+button.gold{background:var(--gold);color:#1d1600}
+button.ghost{background:transparent;border:1px solid var(--line)}
+button:disabled{opacity:.5;cursor:default}
+input,textarea,select{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+header{background:var(--teal);color:#fff;padding:12px max(16px,env(safe-area-inset-left)) 12px;display:flex;align-items:center;gap:12px;flex:none}
+header h1{font-size:28px;flex:1;padding-top:4px}
+header h1 small{font:500 14px Inter,sans-serif;opacity:.8;margin-left:8px}
+@media(max-width:520px){header h1 small{display:none}}
+.vbanner{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.vbanner[hidden]{display:none}.vbanner button{min-height:40px;background:var(--teal);color:#fff}
+dialog ol{padding-left:22px;margin:10px 0}dialog li{margin:4px 0}dialog a{color:inherit;font-weight:600}
+.pill{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 12px;font-weight:600;font-size:14px;white-space:nowrap}
+.pill b{color:var(--gold)}
+.pill.met{background:var(--gold);color:#1d1600}.pill.met b{color:#1d1600}
+@media(max-width:400px){.pill{padding:5px 9px;font-size:13px}header{gap:8px}}
+.tbar{height:12px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin:4px 0 6px}.tbar i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .4s}
+@media(prefers-reduced-motion:reduce){.tbar i{transition:none}}
+.tline{margin:0 0 4px;font-weight:600}.tte{margin:0 0 14px;opacity:.85;font-size:15px}
+main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.view{display:none;max-width:760px;margin:0 auto;padding:16px 16px 28px}
+.view.on{display:block}
+#talk.on{display:flex;flex-direction:column;height:100%;padding-bottom:0}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);background:var(--bg);flex:none;padding-bottom:env(safe-area-inset-bottom)}
+nav button{background:none;border-radius:0;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;color:var(--mut);padding:4px}
+nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-selected=true]{color:var(--teal);font-weight:700}
+:root[data-theme=dark] nav button[aria-selected=true]{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav button[aria-selected=true]{color:var(--gold)}}
+.hero{background:var(--teal);color:#fff;margin:-16px -16px 16px;padding:18px 16px 22px}
+.hero h2{font-size:clamp(34px,8vw,48px)}
+.hero p{margin:6px 0 14px;opacity:.9}
+.grid45{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+.grid45 button{min-height:0;aspect-ratio:1;padding:0;border-radius:8px;background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:600}
+.grid45 button.done{background:var(--gold);color:#1d1600}
+.grid45 button.cur{outline:3px solid #fff;outline-offset:1px}
+.grid45 button.sel{box-shadow:inset 0 0 0 3px #fff}
+.legend{display:flex;gap:16px;margin-top:12px;font-size:14px;opacity:.9;flex-wrap:wrap}
+.part{font-weight:600;color:var(--teal);font-size:14px}
+:root[data-theme=dark] .part{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .part{color:var(--gold)}}
+.lesson h2{font-size:32px;margin:4px 0 2px}
+.lesson .tet{color:var(--mut);margin:0 0 14px}
+.tip{background:var(--gold2);border-radius:14px;padding:12px 14px;margin:0 0 18px}
+.tip strong{display:block;font-size:14px}
+.step{font-family:"Baloo Tammudu 2",Inter,sans-serif;font-size:22px;margin:22px 0 8px}
+.phr{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.phr .en{font-size:18px;font-weight:600}
+.phr .tr{color:var(--mut);margin:2px 0 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.score{font-size:14px;font-weight:600}
+.score.good{color:var(--ok)}.score.try{color:var(--red)}
+.heard{font-size:14px;color:var(--mut);margin-top:6px}
+.note{font-size:14px;color:var(--mut)}
+.scen{display:flex;gap:8px;overflow-x:auto;padding:12px 0 10px;scroll-snap-type:x mandatory;flex:none}
+.scen button{flex:none;scroll-snap-align:start;border-radius:999px;font-size:14px;min-height:40px}
+.scen button[aria-pressed=true]{background:var(--teal);color:#fff}
+#log{flex:1;overflow-y:auto;padding:4px 0 12px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;padding:10px 14px;border-radius:16px;white-space:pre-wrap}
+.msg.ai{background:var(--card);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--teal);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg .say{background:none;min-height:32px;padding:0 8px;font-size:13px;margin-top:4px;color:var(--mut);border:1px solid var(--line)}
+.fix{align-self:stretch;background:var(--gold2);border-radius:14px;padding:10px 14px;font-size:15px}
+.fix .b{font-weight:700}
+.fix s{color:var(--red)}
+.typing{color:var(--mut);font-size:14px;align-self:flex-start}
+.bar{display:flex;gap:8px;align-items:flex-end;padding:10px 0 12px;border-top:1px solid var(--line);flex:none;background:var(--bg)}
+.bar textarea{resize:none;min-height:48px;max-height:120px}
+.mic{width:56px;height:56px;min-height:56px;border-radius:50%;padding:0;flex:none;background:var(--gold);color:#1d1600;display:grid;place-items:center}
+.mic svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
+.mic.on{background:var(--red);color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.mic.on{animation:none}}
+.send{flex:none}
+.top{display:flex;gap:8px;align-items:center;padding-top:12px;flex:none}
+.top h2{flex:1;font-size:24px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 20px}
+.stat{background:var(--card);border-radius:14px;padding:14px}
+.stat b{display:block;font-family:"Baloo Tammudu 2",Inter,sans-serif;font-size:38px;line-height:1;color:var(--teal)}
+:root[data-theme=dark] .stat b{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stat b{color:var(--gold)}}
+.item{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.item .b{font-weight:600}
+.empty{color:var(--mut);background:var(--card);border-radius:14px;padding:16px}
+label{display:block;font-weight:600;margin:12px 0 6px;font-size:15px}
+.honest{border-left:4px solid var(--gold);padding:4px 0 4px 12px;margin:20px 0;color:var(--mut)}
+.opt{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.opt .en{font-size:18px;font-weight:600}
+dialog{border:0;border-radius:18px;padding:20px;max-width:440px;width:calc(100% - 32px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;z-index:9}
+.toast.on{opacity:1}
+.warn{background:var(--gold2);border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Maatalu <small>English, explained in Telugu</small></h1>
+  <span class="pill" id="timePill">Today <b id="timeN">0</b>/10 min</span>
+  <span class="pill" id="streakPill">Streak <b id="streakN">0</b></span>
+</header>
+
+<main id="main">
+  <section class="view on" id="today" aria-label="Today">
+    <div class="hero">
+      <h2 id="heroTitle">Day 1 of 45</h2>
+      <p id="heroSub">Practise at least 10 minutes a day. Tap any square to open that day.</p>
+      <div class="tbar" role="presentation"><i id="tfill"></i></div>
+      <p class="tline" id="tline">Today's practice: 0 of 10 minutes.</p>
+      <p class="tte te">రోజుకి కనీసం 10 నిమిషాలు సాధన చేస్తేనే ఆ రోజు streak లో చేరుతుంది. యాప్‌లో చురుకుగా ఉన్న సమయం మాత్రమే లెక్కలోకి వస్తుంది.</p>
+      <div class="grid45" id="grid"></div>
+      <div class="legend"><span>Gold: finished</span><span>White ring: your next day</span></div>
+    </div>
+    <div class="vbanner warn" hidden><span>Listen and Speak need a browser with voice support, such as Chrome.</span><button class="vlink">How to fix</button></div>
+    <div class="lesson" id="lesson"></div>
+  </section>
+
+  <section class="view" id="me" aria-label="Progress">
+    <h2 style="font-size:32px;margin:6px 0 10px">Your progress</h2>
+    <div class="stats" id="stats"></div>
+    <h3 class="step">Saved phrases</h3>
+    <div id="saved"></div>
+    <h3 class="step">Settings</h3>
+    <label for="sName">Your name (used in some phrases)</label>
+    <input id="sName" autocomplete="given-name">
+    <label for="sLevel">Your level</label>
+    <select id="sLevel"><option value="beginner">Beginner: I understand some, speaking is hard</option><option value="intermediate">Intermediate: I can talk, but make mistakes</option><option value="advanced">Advanced: I want to sound natural</option></select>
+    <label for="sTe">Explanations</label>
+    <select id="sTe"><option value="te">Telugu and English</option><option value="en">English only</option></select>
+    <label for="sRate">Listening speed</label>
+    <select id="sRate"><option value="0.8">Slow</option><option value="0.9">A little slow</option><option value="1">Normal</option></select>
+    <div class="row" style="margin-top:14px"><button class="pri" id="saveSet">Save settings</button><button class="ghost" id="resetBtn">Start over</button></div>
+    <p class="note" id="syncNote" style="margin-top:12px"></p>
+    <p class="honest">An honest note: 45 days of daily speaking practice can make you much more confident in offices, parties and daily life. Fluency keeps growing after that, so keep talking every day. <span class="te">రోజూ మాట్లాడితేనే నమ్మకం పెరుగుతుంది.</span></p>
+  </section>
+</main>
+
+<nav role="tablist">
+  <button role="tab" data-v="today" aria-selected="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Today</button>
+  <button role="tab" data-v="me" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</button>
+</nav>
+
+<dialog id="welcome">
+  <h2 style="font-size:30px">Welcome to Maatalu</h2>
+  <p class="te" style="margin:8px 0">45 రోజుల పాటు రోజూ 15–20 నిమిషాలు ఇంగ్లీష్ మాట్లాడే సాధన. అర్థం కాని చోట తెలుగులో వివరిస్తాను.</p>
+  <label for="wName">Your first name</label>
+  <input id="wName" autocomplete="given-name">
+  <label for="wLevel">How is your English now?</label>
+  <select id="wLevel"><option value="beginner">Beginner: speaking is hard</option><option value="intermediate">Intermediate: I talk, with mistakes</option><option value="advanced">Advanced: I want to sound natural</option></select>
+  <p class="warn">For speaking, open this page in Chrome and allow the microphone when it asks.</p>
+  <button class="pri" id="wGo" style="width:100%;margin-top:6px">Start Day 1</button>
+</dialog>
+
+<dialog id="vhelp">
+  <h2 style="font-size:28px">Turning on voice</h2>
+  <p style="margin:8px 0">Listen and Speak use your browser's own voice features. They work best in Google Chrome, on a phone or a computer.</p>
+  <p class="te" style="margin:8px 0">వాయిస్ కోసం ఈ పేజీని Chrome లో ఓపెన్ చేయండి. మైక్రోఫోన్ అడిగినప్పుడు Allow నొక్కండి.</p>
+  <ol>
+    <li>Open this page in Chrome.</li>
+    <li>When Chrome asks to use the microphone, tap Allow.</li>
+    <li>If you blocked it before, tap the icon next to the address and allow the microphone.</li>
+  </ol>
+  <div class="row" style="margin-top:10px"><button class="pri" id="vclose">Close</button></div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+
+/* ---------- course ---------- */
+const SC={
+ intro:["Meeting someone new","కొత్తవారిని కలవడం","a friendly new neighbour","Hi! I think you just moved in next door. I'm Anita. What's your name?"],
+ free:["Free talk","స్వేచ్ఛగా మాట్లాడడం","a friendly friend who asks about the learner's day and life","Hey! How's your day going?"],
+ shop:["At a shop","షాపులో","a shopkeeper at a clothing store in Hyderabad","Hello! Welcome. What are you looking for today?"],
+ restaurant:["At a restaurant","రెస్టారెంట్‌లో","a waiter at a restaurant","Good evening! Table for how many?"],
+ directions:["Asking the way","దారి అడగడం","a helpful stranger on the street","Yes? You look a bit lost. Can I help you?"],
+ phone:["Phone call","ఫోన్ కాల్","a customer support agent at an internet company","Hello, thank you for calling. How can I help you today?"],
+ doctor:["At the doctor","డాక్టర్ దగ్గర","a family doctor","Hello, please have a seat. What brings you here today?"],
+ office:["New at the office","ఆఫీసులో కొత్తగా","a friendly colleague on the learner's first week","Hi! You must be the new person. Welcome to the team! Which team are you joining?"],
+ manager:["Your manager","మేనేజర్‌తో","the learner's manager, polite but busy","Hi, come in. What did you want to talk about?"],
+ meeting:["Team meeting","టీమ్ మీటింగ్","a team lead running a daily stand-up meeting","Good morning, everyone. Let's start. Could you give us your update?"],
+ interview:["Job interview","ఉద్యోగ ఇంటర్వ్యూ","an HR interviewer at a company","Good morning, thanks for coming in. Let's start: tell me about yourself."],
+ party:["Party small talk","పార్టీలో మాటలు","a friendly guest at a friend's party","Hi! I don't think we've met. How do you know the host?"],
+ plans:["Plans with friends","స్నేహితులతో ప్లాన్స్","a close friend on the phone","Hey! Long time. What are you doing this weekend?"],
+ airport:["Airport and hotel","ఎయిర్‌పోర్ట్, హోటల్","an airline check-in agent","Good morning. May I see your ID and ticket, please?"],
+ networking:["Networking event","నెట్‌వర్కింగ్","a professional at a networking event","Hi, nice to meet you. What do you do?"]
+};
+const PARTS=["Part 1: Daily life","Part 2: Office and work","Part 3: Parties and social life"];
+const D=[
+["Introduce yourself","మిమ్మల్ని మీరు పరిచయం చేసుకోండి","intro","'I am from Hyderabad' సరైనది. 'I am belongs to Hyderabad' తప్పు.",[["Hi, I'm {n}. Nice to meet you.","హాయ్, నేను {n}. మిమ్మల్ని కలవడం సంతోషం."],["I'm from Warangal, and now I live in Hyderabad.","నేను వరంగల్ నుండి వచ్చాను, ఇప్పుడు హైదరాబాద్‌లో ఉంటున్నాను."],["In my free time, I like watching cricket.","ఖాళీ సమయంలో నాకు క్రికెట్ చూడడం ఇష్టం."]]],
+["Your daily routine","మీ రోజువారీ దినచర్య","free","రోజూ జరిగే పనులకు simple present: 'I wake up', 'She goes'. He / She తో verb కి s చేర్చండి.",[["I usually wake up at six thirty.","నేను సాధారణంగా ఆరున్నరకి నిద్రలేస్తాను."],["After breakfast, I leave for work.","టిఫిన్ తర్వాత నేను ఆఫీసుకి బయలుదేరుతాను."],["I get home around seven in the evening.","సాయంత్రం దాదాపు ఏడు గంటలకు ఇంటికి చేరుకుంటాను."]]],
+["Family and hometown","కుటుంబం, సొంత ఊరు","intro","'My father is working in farm' కాకుండా 'My father works on a farm' అనండి. ఎప్పుడూ చేసే పనికి simple present.",[["There are four people in my family.","మా కుటుంబంలో నలుగురు ఉన్నారు."],["My hometown is a small town near Warangal.","మా సొంత ఊరు వరంగల్ దగ్గర ఒక చిన్న పట్టణం."],["I visit my parents once a month.","నెలకి ఒకసారి అమ్మానాన్నల దగ్గరికి వెళ్తాను."]]],
+["Asking for help politely","మర్యాదగా సహాయం అడగడం","shop","'Give me water' కంటే 'Could I have some water, please?' మర్యాదగా ఉంటుంది. Could, Would, please వాడండి.",[["Excuse me, could you help me for a minute?","క్షమించండి, ఒక్క నిమిషం సహాయం చేయగలరా?"],["Sorry, could you say that again, please?","క్షమించండి, మళ్ళీ ఒకసారి చెప్తారా?"],["Thank you so much, that really helps.","చాలా థాంక్స్, ఇది నిజంగా ఉపయోగపడింది."]]],
+["Shopping and prices","షాపింగ్, ధరలు","shop","'How much cost?' తప్పు. 'How much does this cost?' లేదా 'How much is this?' అనండి.",[["How much is this shirt?","ఈ షర్ట్ ధర ఎంత?"],["Do you have this in a bigger size?","ఇది పెద్ద సైజులో ఉందా?"],["Can I pay by UPI?","UPI ద్వారా కట్టవచ్చా?"]]],
+["Ordering food","ఆహారం ఆర్డర్ చేయడం","restaurant","'I want biryani' కంటే 'I'd like a biryani, please' మర్యాదగా ఉంటుంది.",[["Could we see the menu, please?","మెనూ చూపిస్తారా, ప్లీజ్?"],["I'd like a chicken biryani and a lime soda.","నాకు ఒక చికెన్ బిర్యానీ, ఒక లైమ్ సోడా కావాలి."],["Could we have the bill, please?","బిల్ తీసుకొస్తారా, ప్లీజ్?"]]],
+["Directions and travel","దారి అడగడం, ప్రయాణం","directions","'Where is metro station?' కాకుండా 'Where is the metro station?' అనండి. 'the' మర్చిపోకండి.",[["Excuse me, how do I get to the metro station?","క్షమించండి, మెట్రో స్టేషన్‌కి ఎలా వెళ్ళాలి?"],["Is it far from here, or can I walk?","ఇక్కడి నుండి దూరమా, నడిచి వెళ్ళగలనా?"],["Go straight and take the second left.","నేరుగా వెళ్ళి రెండో ఎడమ మలుపు తీసుకోండి."]]],
+["Phone calls","ఫోన్ కాల్స్","phone","ఫోన్‌లో 'Tell me' కంటే 'How can I help you?' అనండి. 'This is Ravi speaking' సహజంగా ఉంటుంది.",[["Hello, this is {n}. Am I speaking to Mr. Kumar?","హలో, నేను {n}. మిస్టర్ కుమార్‌తో మాట్లాడుతున్నానా?"],["Sorry, the line isn't clear. Could you repeat that?","క్షమించండి, లైన్ సరిగా లేదు. మళ్ళీ చెప్తారా?"],["Can I call you back in ten minutes?","పది నిమిషాల్లో మళ్ళీ కాల్ చేయనా?"]]],
+["Likes and hobbies","ఇష్టాలు, హాబీలు","party","'I am liking it' వద్దు. 'I like it' లేదా 'I really enjoy it' అనండి.",[["I really enjoy cooking on weekends.","వీకెండ్స్‌లో వంట చేయడం నాకు చాలా ఇష్టం."],["I'm not really into video games.","నాకు వీడియో గేమ్స్ పెద్దగా ఇష్టం ఉండవు."],["What do you like to do in your free time?","మీ ఖాళీ సమయంలో ఏం చేయడం ఇష్టం?"]]],
+["Weather and small talk","వాతావరణం, చిన్న మాటలు","party","Small talk లో జవాబు చెప్పి తిరిగి ప్రశ్న అడగండి: 'How about you?'",[["It's really hot today, isn't it?","ఈరోజు చాలా ఎండగా ఉంది కదా?"],["I hope it rains this weekend.","ఈ వీకెండ్ వర్షం పడాలని కోరుకుంటున్నాను."],["How has your week been so far?","ఇప్పటివరకు మీ వారం ఎలా గడిచింది?"]]],
+["Talking about yesterday","నిన్న ఏం చేశారో చెప్పడం","free","గతానికి past tense: 'Yesterday I go' తప్పు, 'Yesterday I went' సరి. 'did' తర్వాత verb మారదు: 'Did you eat?'",[["Yesterday I went to my friend's house.","నిన్న నేను నా స్నేహితుడి ఇంటికి వెళ్ళాను."],["We watched a movie and had dinner together.","మేము సినిమా చూసి, కలిసి భోజనం చేశాము."],["Did you do anything interesting last weekend?","గత వీకెండ్ ఏమైనా ఆసక్తికరంగా చేశారా?"]]],
+["Future plans","భవిష్యత్ ప్రణాళికలు","free","ముందే ప్లాన్ చేసిన పనులకు 'I'm going to...' వాడండి. ఇప్పుడే నిర్ణయించిన వాటికి 'I'll...'.",[["I'm going to learn driving next month.","వచ్చే నెల డ్రైవింగ్ నేర్చుకోబోతున్నాను."],["I'd like to work abroad one day.","ఎప్పుడైనా విదేశాల్లో పని చేయాలని ఉంది."],["What are your plans for the holidays?","సెలవుల్లో మీ ప్లాన్స్ ఏంటి?"]]],
+["Feelings and opinions","భావాలు, అభిప్రాయాలు","free","'I am agree' తప్పు. 'I agree' అనండి. అభిప్రాయానికి 'I think...' లేదా 'In my opinion...'",[["I think it's a good idea, but it's expensive.","ఇది మంచి ఆలోచన అనుకుంటున్నాను, కానీ ఖరీదైనది."],["Honestly, I felt a bit nervous.","నిజం చెప్పాలంటే, నాకు కొంచెం భయంగా అనిపించింది."],["I agree with you on that.","ఆ విషయంలో మీతో ఏకీభవిస్తున్నాను."]]],
+["At the doctor","డాక్టర్ దగ్గర","doctor","'I am having fever' కంటే 'I have a fever' సహజంగా ఉంటుంది.",[["I've had a headache since yesterday.","నిన్నటి నుండి నాకు తలనొప్పిగా ఉంది."],["I have a fever and a sore throat.","నాకు జ్వరం, గొంతు నొప్పి ఉన్నాయి."],["How many times a day should I take this?","దీన్ని రోజుకి ఎన్నిసార్లు వేసుకోవాలి?"]]],
+["Review: free talk","రివ్యూ: స్వేచ్ఛగా మాట్లాడండి","free","తప్పులకు భయపడకండి. ఆపకుండా మాట్లాడడమే ఈరోజు లక్ష్యం.",[["Let me think for a second.","ఒక్క క్షణం ఆలోచించనివ్వండి."],["What I mean is...","నా ఉద్దేశం ఏంటంటే..."],["How do you say this in English?","దీన్ని ఇంగ్లీష్‌లో ఎలా అంటారు?"]]],
+["First day at the office","ఆఫీసులో మొదటి రోజు","office","'I joined newly' కాకుండా 'I just joined' లేదా 'I'm new here' అనండి.",[["Hi, I'm new here. I just joined the design team.","హాయ్, నేను ఇక్కడ కొత్త. ఇప్పుడే డిజైన్ టీమ్‌లో చేరాను."],["Could you tell me where the meeting room is?","మీటింగ్ రూమ్ ఎక్కడుందో చెప్తారా?"],["I'm looking forward to working with you.","మీతో కలిసి పని చేయడానికి ఎదురుచూస్తున్నాను."]]],
+["Talking to your manager","మేనేజర్‌తో మాట్లాడడం","manager","'I will do the needful' పాత పద్ధతి. 'I'll take care of it' అనండి.",[["Do you have a few minutes to talk?","మాట్లాడడానికి కొన్ని నిమిషాలు ఉన్నాయా?"],["I'll take care of it by this evening.","ఈ సాయంత్రంలోగా అది చూసుకుంటాను."],["Could you give me some feedback on my work?","నా పని మీద కొంచెం ఫీడ్‌బ్యాక్ ఇస్తారా?"]]],
+["Asking for updates","అప్‌డేట్స్ అడగడం","office","'What is the status?' కొంచెం కఠినంగా వినిపిస్తుంది. 'Just checking in, any update on...?' మృదువుగా ఉంటుంది.",[["Just checking in. Any update on the report?","ఒకసారి అడుగుతున్నాను. రిపోర్ట్ మీద ఏదైనా అప్‌డేట్ ఉందా?"],["When do you think it will be ready?","అది ఎప్పటికి రెడీ అవుతుందని అనుకుంటున్నారు?"],["Please let me know if you need anything from me.","నా నుండి ఏమైనా కావాలంటే చెప్పండి."]]],
+["Giving updates in meetings","మీటింగ్‌లో అప్‌డేట్ ఇవ్వడం","meeting","అప్‌డేట్ ఇలా చెప్పండి: ఏం పూర్తయింది, ఇప్పుడు ఏం చేస్తున్నారు, ఏ అడ్డంకి ఉంది.",[["Yesterday I finished the testing.","నిన్న టెస్టింగ్ పూర్తి చేశాను."],["Today I'm working on the client changes.","ఈరోజు క్లయింట్ మార్పుల మీద పని చేస్తున్నాను."],["I'm waiting for access, so that's a blocker.","యాక్సెస్ కోసం ఎదురుచూస్తున్నాను, అదే అడ్డంకి."]]],
+["Agreeing and disagreeing","ఒప్పుకోవడం, విభేదించడం","meeting","నేరుగా 'You are wrong' అనకండి. 'I see your point, but...' అనండి.",[["That's a good point.","అది మంచి పాయింట్."],["I see your point, but I have a different view.","మీ పాయింట్ అర్థమైంది, కానీ నా అభిప్రాయం వేరు."],["Could we try another approach?","వేరే పద్ధతిలో ప్రయత్నించగలమా?"]]],
+["Asking for clarification","స్పష్టత అడగడం","meeting","అర్థం కాకపోతే ఊరుకోకండి. 'Just to confirm...' అని మళ్ళీ చెప్పి నిర్ధారించుకోండి.",[["Sorry, I didn't quite get that. Could you explain again?","క్షమించండి, సరిగా అర్థం కాలేదు. మళ్ళీ వివరిస్తారా?"],["Just to confirm, the deadline is Friday, right?","నిర్ధారించుకోవడానికి, డెడ్‌లైన్ శుక్రవారం కదా?"],["What exactly do you mean by that?","దాని అర్థం సరిగ్గా ఏంటి?"]]],
+["Video calls at work","ఆఫీస్ వీడియో కాల్స్","phone","'You are audible?' కాకుండా 'Can you hear me?' అనండి.",[["Can you hear me clearly?","నా మాట స్పష్టంగా వినిపిస్తుందా?"],["Let me share my screen.","నా స్క్రీన్ షేర్ చేస్తాను."],["Sorry, you were on mute.","క్షమించండి, మీరు మ్యూట్‌లో ఉన్నారు."]]],
+["Explaining a problem","సమస్యను వివరించడం","manager","సమస్య, కారణం, పరిష్కారం: ఈ క్రమంలో చెప్తే స్పష్టంగా ఉంటుంది.",[["There's an issue with the payment page.","పేమెంట్ పేజీలో ఒక సమస్య ఉంది."],["It happened because some data was missing.","కొంత డేటా లేకపోవడం వల్ల అలా జరిగింది."],["I suggest we fix it before the release.","రిలీజ్ ముందే దాన్ని సరిచేయాలని సూచిస్తున్నాను."]]],
+["Asking for leave","సెలవు అడగడం","manager","'I want leave' కాకుండా 'Could I take a day off on Monday?' అనండి.",[["Could I take a day off next Monday?","వచ్చే సోమవారం ఒక రోజు సెలవు తీసుకోవచ్చా?"],["I have a family function in my village.","మా ఊరిలో కుటుంబ ఫంక్షన్ ఉంది."],["I'll finish my tasks before I leave.","వెళ్ళే ముందు నా పనులు పూర్తి చేస్తాను."]]],
+["Interview: about yourself","ఇంటర్వ్యూ: మీ గురించి","interview","'Tell me about yourself' కి: ఇప్పుడు ఏం చేస్తున్నారు, అనుభవం, ఈ ఉద్యోగం ఎందుకు. ఒక నిమిషంలో చెప్పండి.",[["I have three years of experience in customer support.","కస్టమర్ సపోర్ట్‌లో నాకు మూడేళ్ళ అనుభవం ఉంది."],["In my current role, I handle about fifty calls a day.","ప్రస్తుత ఉద్యోగంలో రోజుకి దాదాపు యాభై కాల్స్ చూసుకుంటాను."],["I'm looking for a role where I can grow.","ఎదగడానికి అవకాశం ఉన్న ఉద్యోగం కోసం చూస్తున్నాను."]]],
+["Interview: strengths","ఇంటర్వ్యూ: బలాలు, బలహీనతలు","interview","బలం చెప్పినప్పుడు ఒక చిన్న ఉదాహరణ ఇవ్వండి. బలహీనత చెప్పి, దాన్ని ఎలా మెరుగుపరుచుకుంటున్నారో కూడా చెప్పండి.",[["One of my strengths is that I learn quickly.","నేను త్వరగా నేర్చుకుంటాను, అది నా బలాల్లో ఒకటి."],["For example, I learned Excel in two weeks.","ఉదాహరణకు, రెండు వారాల్లో Excel నేర్చుకున్నాను."],["I'm working on my public speaking.","అందరి ముందు మాట్లాడడాన్ని మెరుగుపరుచుకుంటున్నాను."]]],
+["Presenting an idea","ఒక ఆలోచనను ప్రెజెంట్ చేయడం","meeting","మొదట ముఖ్యమైన విషయం చెప్పండి, తర్వాత కారణాలు. 'First... Second... Finally...' వాడండి.",[["I'd like to share a quick idea.","ఒక చిన్న ఆలోచన చెప్పాలనుకుంటున్నాను."],["This could save us two hours every week.","దీని వల్ల ప్రతి వారం రెండు గంటలు ఆదా కావచ్చు."],["Does anyone have any questions?","ఎవరికైనా ప్రశ్నలు ఉన్నాయా?"]]],
+["Asking for a raise","జీతం పెంపు అడగడం","manager","మీ పని ఫలితాలను సంఖ్యలతో చెప్పండి. ప్రశాంతంగా, మర్యాదగా అడగండి.",[["I'd like to discuss my salary.","నా జీతం గురించి మాట్లాడాలనుకుంటున్నాను."],["This year I brought in five new clients.","ఈ సంవత్సరం ఐదుగురు కొత్త క్లయింట్లను తీసుకొచ్చాను."],["I believe a raise would be fair.","జీతం పెంపు న్యాయంగా ఉంటుందని నమ్ముతున్నాను."]]],
+["Handling mistakes","తప్పులను సరిదిద్దుకోవడం","manager","తప్పు ఒప్పుకుని, పరిష్కారం చెప్పండి: 'My mistake. I'll fix it now.'",[["I'm sorry, that was my mistake.","క్షమించండి, అది నా తప్పు."],["I've already started fixing it.","దాన్ని సరిచేయడం ఇప్పటికే మొదలుపెట్టాను."],["It won't happen again.","మళ్ళీ అలా జరగదు."]]],
+["Review: mock interview","రివ్యూ: మాక్ ఇంటర్వ్యూ","interview","నెమ్మదిగా, స్పష్టంగా మాట్లాడండి. వేగం కంటే స్పష్టత ముఖ్యం.",[["That's a great question.","అది చాలా మంచి ప్రశ్న."],["Could I take a moment to think?","ఆలోచించడానికి ఒక్క క్షణం తీసుకోవచ్చా?"],["Thank you for your time today.","ఈరోజు మీ సమయానికి ధన్యవాదాలు."]]],
+["Small talk at a party","పార్టీలో మాటలు మొదలుపెట్టడం","party","ఎవరితోనైనా మాట్లాడడానికి సులువైన మార్గం: 'How do you know the host?'",[["Hi, I don't think we've met. I'm {n}.","హాయ్, మనం ఇంతకు ముందు కలిసినట్టు లేదు. నేను {n}."],["How do you know Priya?","ప్రియ మీకు ఎలా తెలుసు?"],["The food here is amazing, isn't it?","ఇక్కడ ఫుడ్ అద్భుతంగా ఉంది కదా?"]]],
+["Keeping a conversation going","సంభాషణ కొనసాగించడం","party","'Yes' లేదా 'No' తో ఆపకండి. ఒక వివరం చేర్చి, తిరిగి ప్రశ్న అడగండి.",[["Oh really? Tell me more.","అవునా? ఇంకా చెప్పండి."],["That sounds interesting. How did you start?","ఆసక్తికరంగా ఉంది. మీరు ఎలా మొదలుపెట్టారు?"],["Same here! I love that too.","నాకు కూడా! నాకూ అది చాలా ఇష్టం."]]],
+["Compliments and thanks","పొగడ్తలు, కృతజ్ఞతలు","party","పొగడ్తకి 'Thank you, that's kind of you' అని జవాబు ఇవ్వండి.",[["I love your shirt. It really suits you.","మీ షర్ట్ చాలా బాగుంది. మీకు బాగా సరిపోయింది."],["Thank you, that's very kind of you.","థాంక్యూ, మీరు చాలా మంచిగా అన్నారు."],["Thanks for inviting me. I had a great time.","పిలిచినందుకు థాంక్స్. చాలా బాగా గడిచింది."]]],
+["Movies and cricket","సినిమాలు, క్రికెట్","party","ఇష్టమైనదాని గురించి చెప్పేటప్పుడు 'because' తో ఒక కారణం చెప్పండి.",[["Did you watch the match last night?","నిన్న రాత్రి మ్యాచ్ చూశారా?"],["I loved that movie because the story was so different.","ఆ సినిమా నాకు చాలా నచ్చింది, ఎందుకంటే కథ చాలా వేరుగా ఉంది."],["Who's your favourite actor?","మీకు ఇష్టమైన నటుడు ఎవరు?"]]],
+["Making plans with friends","స్నేహితులతో ప్లాన్స్","plans","సూచనకు 'How about...?' లేదా 'Shall we...?' వాడండి.",[["Are you free this Saturday?","ఈ శనివారం ఖాళీగా ఉన్నారా?"],["How about lunch at that new place?","ఆ కొత్త ప్లేస్‌లో లంచ్ ఎలా ఉంటుంది?"],["Let's meet at one o'clock.","ఒంటి గంటకి కలుద్దాం."]]],
+["Inviting and saying no","ఆహ్వానించడం, మర్యాదగా వద్దనడం","plans","వద్దనేటప్పుడు 'I'd love to, but...' అని, తర్వాత కారణం చెప్పండి.",[["Would you like to come to my birthday party?","నా బర్త్‌డే పార్టీకి వస్తారా?"],["I'd love to, but I have plans that day.","రావాలనే ఉంది, కానీ ఆరోజు వేరే ప్లాన్స్ ఉన్నాయి."],["Maybe next time?","వచ్చేసారి చూద్దామా?"]]],
+["Telling a story","కథ చెప్పడం","free","కథకి 'First... Then... After that... Finally...' వాడండి.",[["You won't believe what happened today.","ఈరోజు ఏం జరిగిందో మీరు నమ్మరు."],["Then, out of nowhere, it started raining.","అప్పుడు, అకస్మాత్తుగా వర్షం మొదలైంది."],["In the end, everything worked out.","చివరికి అంతా బాగానే జరిగింది."]]],
+["Light humour","సరదా మాటలు","party","జోక్ అర్థం కాకపోతే 'I didn't get that one!' అని నవ్వుతూ అనొచ్చు.",[["You're joking, right?","జోక్ చేస్తున్నారు కదా?"],["That's hilarious!","అది చాలా నవ్వు తెప్పిస్తోంది!"],["I didn't get that one. Explain it to me!","అది నాకు అర్థం కాలేదు. వివరించండి!"]]],
+["Dinner with colleagues","సహోద్యోగులతో డిన్నర్","restaurant","అందరూ కలిసి కట్టాలంటే 'Shall we split the bill?' అని అడగొచ్చు.",[["What would you recommend here?","ఇక్కడ ఏది తినమని సూచిస్తారు?"],["Shall we order a few dishes to share?","అందరం పంచుకోవడానికి కొన్ని వంటకాలు ఆర్డర్ చేద్దామా?"],["Shall we split the bill?","బిల్ పంచుకుందామా?"]]],
+["Airport and hotel","ఎయిర్‌పోర్ట్, హోటల్","airport","'I have booking' కాకుండా 'I have a booking under the name Ravi' అనండి.",[["I'd like a window seat, please.","నాకు విండో సీట్ కావాలి, ప్లీజ్."],["I have a booking under the name {n}.","{n} పేరు మీద బుకింగ్ ఉంది."],["What time is checkout?","చెక్అవుట్ ఎన్ని గంటలకు?"]]],
+["Bank and offices","బ్యాంక్, కార్యాలయాలు","shop","ఫారమ్ అర్థం కాకపోతే 'Could you help me fill in this form?' అనండి.",[["I'd like to update my address.","నా అడ్రస్ మార్చాలనుకుంటున్నాను."],["Which documents do I need to bring?","ఏ డాక్యుమెంట్లు తీసుకురావాలి?"],["Could you help me fill in this form?","ఈ ఫారమ్ నింపడంలో సహాయం చేస్తారా?"]]],
+["Disagreeing calmly","ప్రశాంతంగా విభేదించడం","free","'I feel...' తో మొదలుపెడితే గొడవ తగ్గుతుంది.",[["I understand, but I see it differently.","అర్థమైంది, కానీ నేను వేరేలా చూస్తున్నాను."],["Let's not argue. Let's find a solution.","గొడవ వద్దు. పరిష్కారం వెతుకుదాం."],["I feel upset when plans change at the last minute.","చివరి నిమిషంలో ప్లాన్స్ మారితే నాకు బాధగా ఉంటుంది."]]],
+["Networking events","నెట్‌వర్కింగ్ ఈవెంట్స్","networking","మీ పనిని ఒక్క వాక్యంలో చెప్పడం సాధన చేయండి.",[["What kind of work do you do?","మీరు ఏ రకమైన పని చేస్తారు?"],["I help small businesses sell online.","చిన్న వ్యాపారాలు ఆన్‌లైన్‌లో అమ్మడానికి సహాయం చేస్తాను."],["It was great talking to you. Let's stay in touch.","మీతో మాట్లాడడం బాగుంది. టచ్‌లో ఉందాం."]]],
+["Speaking in front of people","అందరి ముందు మాట్లాడడం","free","మొదలుపెట్టే ముందు గట్టిగా ఊపిరి తీసుకోండి. చిన్న వాక్యాలు, నెమ్మదిగా.",[["Good evening, everyone.","అందరికీ శుభ సాయంత్రం."],["I'd like to say a few words about my friend.","నా స్నేహితుడి గురించి కొన్ని మాటలు చెప్పాలనుకుంటున్నాను."],["Please raise your glasses to the happy couple.","నూతన దంపతుల కోసం అందరూ గ్లాసులు ఎత్తండి."]]],
+["Your 45 days","మీ 45 రోజులు","free","మొదటి రోజుతో పోల్చి చూసుకోండి. సాధన ఆపకండి, రోజూ కొంచెం మాట్లాడండి.",[["When I started, I was afraid to speak.","మొదలుపెట్టినప్పుడు మాట్లాడడానికి భయపడ్డాను."],["Now I can talk to people with more confidence.","ఇప్పుడు ఎక్కువ నమ్మకంతో మాట్లాడగలను."],["My next goal is to speak English every day.","నా తదుపరి లక్ష్యం రోజూ ఇంగ్లీష్ మాట్లాడడం."]]]
+];
+
+/* ---------- state ---------- */
+const KEY="maatalu-v1";
+const fresh=()=>({v:1,name:"",level:"beginner",te:"te",rate:"0.9",welcomed:false,done:{},best:{},turns:{},dates:[],secs:{},words:0,mistakes:[],saved:[],extra:{},updated:0});
+let S=fresh();
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(fresh(),JSON.parse(raw))}catch(e){}
+let view="today",selDay=null,scen="intro",chat=[],busy=false;
+
+
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dayKey=d=>{const x=new Date(d+"T12:00:00");return x};
+const GOAL=600;
+const secsToday=()=>S.secs[today()]||0;
+function streak(){
+  const set=new Set(Object.keys(S.secs).filter(k=>S.secs[k]>=GOAL));let n=0;const d=new Date();
+  if(!set.has(today()))d.setDate(d.getDate()-1);
+  for(;;){const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(set.has(k)){n++;d.setDate(d.getDate()-1)}else break}
+  return n;
+}
+function practised(words){if(words)S.words+=words;save()}
+const nextDay=()=>{for(let i=1;i<=45;i++)if(!S.done[i])return i;return 45};
+const nm=()=>S.name||"Ravi";
+const fill=s=>s.replaceAll("{n}",nm());
+
+function save(){
+  S.updated=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  renderHeader();
+}
+
+/* ---------- toast ---------- */
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600)}
+
+/* ---------- voice help ---------- */
+let noAudio=false,noMic=false;
+function voiceHelp(){try{if(!$("vhelp").open)$("vhelp").showModal()}catch(e){toast("Voice works best in Chrome. Open this page in Chrome.")}}
+function markNoVoice(k){if(k==="out")noAudio=true;else noMic=true;renderBanner()}
+function renderBanner(){const on=noAudio||noMic;document.querySelectorAll(".vbanner").forEach(b=>b.hidden=!on)}
+
+/* ---------- voice out ---------- */
+function speak(text){webSpeak(text,+S.rate||1)}
+function webSpeak(text,rate){
+  const ss=window.speechSynthesis;
+  if(!ss||typeof SpeechSynthesisUtterance==="undefined"){markNoVoice("out");voiceHelp();return}
+  try{ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-IN";u.rate=rate;
+    const vs=ss.getVoices();const v=vs.find(v=>/en[-_]IN/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;
+    let started=false;u.onstart=()=>{started=true};u.onerror=()=>{if(!started){markNoVoice("out");voiceHelp()}};
+    ss.speak(u)}catch(e){markNoVoice("out");voiceHelp()}
+}
+
+/* ---------- voice in ---------- */
+let micOn=false,micCb=null,micText="",rec=null;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function micStart(cb){ // cb.state(on), cb.partial(text), cb.done(text)
+  if(micOn){micStop();return}
+  micCb=cb;micText="";
+  if(!SR||noMic){markNoVoice("in");micCb=null;voiceHelp();return}
+  let heard=false,wd=null;
+  const finish=()=>{clearTimeout(wd);if(!micOn)return;micOn=false;cb.state&&cb.state(false);const t=micText.trim();micCb=null;rec=null;cb.done&&cb.done(t)};
+  const fail=()=>{clearTimeout(wd);try{rec&&rec.abort()}catch(e){}micText="";finish();markNoVoice("in");voiceHelp()};
+  try{rec=new SR();rec.lang="en-IN";rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+    rec.onaudiostart=()=>{heard=true;clearTimeout(wd)};
+    rec.onresult=e=>{heard=true;let s="";for(const r of e.results)s+=r[0].transcript;micText=s;cb.partial&&cb.partial(s)};
+    rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"||e.error==="audio-capture"){fail()}else if(e.error==="no-speech")toast("I didn't hear anything. Try again.")};
+    rec.onend=finish;
+    rec.start();micOn=true;cb.state&&cb.state(true);
+    wd=setTimeout(()=>{if(!heard)fail()},5000);
+  }catch(e){fail()}
+}
+function micStop(){if(rec){try{rec.stop()}catch(e){}}}
+/* ---------- header & nav ---------- */
+function renderHeader(){
+  $("streakN").textContent=streak();
+  const sec=secsToday(),m=Math.min(10,Math.floor(sec/60));$("timeN").textContent=sec>=GOAL?"10":m;
+  $("timePill").classList.toggle("met",sec>=GOAL);
+  const f=$("tfill");if(f){f.style.width=Math.min(100,sec/GOAL*100)+"%";
+    $("tline").textContent=sec>=GOAL?"Today's 10 minutes are done, so today counts for your streak. Keep going if you like!":"Today's practice: "+m+" of 10 minutes. Reach 10 minutes to add today to your streak."}
+}
+
+/* ---------- active practice timer ---------- */
+let lastAct=Date.now(),speaking=false;
+["pointerdown","keydown","input","touchstart","scroll"].forEach(e=>addEventListener(e,()=>{lastAct=Date.now()},{capture:true,passive:true}));
+setInterval(()=>{
+  if(document.hidden)return;
+  const ss=window.speechSynthesis;
+  const active=Date.now()-lastAct<60000||micOn||speaking||busy||(ss&&ss.speaking);
+  if(!active)return;
+  const t=today(),before=S.secs[t]||0;S.secs[t]=before+5;
+  const ks=Object.keys(S.secs).sort();if(ks.length>120)ks.slice(0,ks.length-120).forEach(k=>delete S.secs[k]);
+  if(before<GOAL&&S.secs[t]>=GOAL)toast("10 minutes done! Today counts for your streak.");
+  S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  renderHeader();
+},5000);
+function go(v){
+  view=v;document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id===v));
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
+  if(v==="me")renderMe();if(v==="today")renderToday();
+  $("main").scrollTop=0;
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.v)));
+
+/* ---------- today ---------- */
+function similarity(said,target){
+  const norm=s=>s.toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(Boolean);
+  const a=norm(said),b=norm(target);if(!b.length)return 0;
+  const pool=[...a];let hit=0;const miss=[];
+  for(const w of b){const i=pool.indexOf(w);if(i>=0){hit++;pool.splice(i,1)}else miss.push(w)}
+  return {pct:Math.round(100*hit/b.length),miss};
+}
+function renderToday(){
+  const nd=nextDay();const d=selDay||nd;
+  const doneN=Object.keys(S.done).length;
+  $("heroTitle").textContent="Day "+d+" of 45";
+  $("heroSub").textContent=doneN?doneN+" of 45 days finished. Tap any square to open that day.":"Practise at least 10 minutes a day. Tap any square to open that day.";
+  const g=$("grid");g.textContent="";
+  for(let i=1;i<=45;i++){const b=el("button",(S.done[i]?"done ":"")+(i===nd?"cur ":"")+(i===d?"sel":""),String(i));b.setAttribute("aria-label","Day "+i+(S.done[i]?", finished":""));b.addEventListener("click",()=>{selDay=i;renderToday()});g.append(b)}
+  const [title,tet,sc,tip,ph]=D[d-1];const L=$("lesson");L.textContent="";
+  L.append(el("div","part",PARTS[Math.floor((d-1)/15)]));
+  L.append(el("h2",null,title));L.append(el("p","tet te",tet));
+  const tp=el("div","tip");tp.append(el("strong",null,"Today's tip"));tp.append(el("span","te",tip));L.append(tp);
+  L.append(el("h3","step","1. Listen and repeat"));
+  L.append(el("p","note","Tap Listen, then Speak and say the sentence. Aim for 80% or more."));
+  const all=ph.map(p=>[fill(p[0]),fill(p[1])]).concat(S.extra[d]||[]);
+  all.forEach((p,i)=>L.append(phraseCard(p,d,i)));
+  L.append(el("h3","step","2. Practise the role-play"));
+  const sct=SC[sc];
+  L.append(el("p",null,"Role-play: "+sct[0]+". The other person speaks first. Tap Listen, then tap Answer and reply out loud in English. Try to give 6 answers, a different one each time."));
+  const turns=S.turns[d]||0;
+  const rc=el("div","phr");rc.append(el("div","en",fill(sct[3])));rc.append(el("div","tr te",sct[1]));
+  const rr=el("div","row");const rl=el("button",null,"Listen");rl.addEventListener("click",()=>speak(fill(sct[3])));
+  const ra=el("button","pri","Answer");const rs=el("span","score","Answers: "+Math.min(turns,6)+"/6");const rh=el("div","heard");
+  ra.addEventListener("click",()=>micStart({
+    state:on=>{ra.textContent=on?"Stop":"Answer";ra.classList.toggle("gold",on)},
+    partial:t=>{rh.textContent="Heard: "+t},
+    done:t=>{if(!t)return;rh.textContent="Heard: "+t;S.turns[d]=(S.turns[d]||0)+1;rs.textContent="Answers: "+Math.min(S.turns[d],6)+"/6";practised(t.split(/\s+/).length)}
+  }));
+  rr.append(rl,ra,rs);rc.append(rr,rh);L.append(rc);
+  L.append(el("p","note","The AI conversation partner is only in the Claude version of this app, so here you practise answering on your own."));
+  L.append(el("h3","step","3. Finish the day"));
+  const passed=all.slice(0,3).filter((p,i)=>(S.best[d+":"+i]||0)>=80).length;
+  L.append(el("p","note","Phrases passed: "+passed+" of 3. Role-play answers: "+Math.min(turns,6)+" of 6."));
+  const fin=el("button",S.done[d]?"ghost":"gold",S.done[d]?"Day "+d+" finished. Mark as not done":"Mark Day "+d+" as done");
+  fin.addEventListener("click",()=>{if(S.done[d])delete S.done[d];else{S.done[d]=today();practised(0);toast(d===45?"You finished all 45 days. Keep talking every day!":"Day "+d+" done. See you tomorrow!");selDay=null}save();renderToday()});
+  L.append(fin);
+}
+function phraseCard(p,d,i){
+  const c=el("div","phr");c.append(el("div","en",p[0]));if(S.te==="te")c.append(el("div","tr te",p[1]));
+  const r=el("div","row");const lb=el("button",null,"Listen");lb.addEventListener("click",()=>speak(p[0]));
+  const sb=el("button","pri","Speak");const sv=el("button","ghost","Save");
+  const sc=el("span","score");const best=S.best[d+":"+i];if(best!=null){sc.textContent="Best "+best+"%";sc.classList.add(best>=80?"good":"try")}
+  const hd=el("div","heard");
+  sb.addEventListener("click",()=>micStart({
+    state:on=>{sb.textContent=on?"Stop":"Speak";sb.classList.toggle("gold",on)},
+    partial:t=>{hd.textContent="Heard: "+t},
+    done:t=>{if(!t)return;const s=similarity(t,p[0]);hd.textContent="Heard: "+t+(s.miss.length?"  ·  Missed: "+s.miss.join(", "):"");
+      sc.textContent=s.pct+"%"+(s.pct>=80?"  Great!":"  Try again");sc.className="score "+(s.pct>=80?"good":"try");
+      const k=d+":"+i;S.best[k]=Math.max(S.best[k]||0,s.pct);practised(t.split(/\s+/).length)}
+  }));
+  sv.addEventListener("click",()=>{if(!S.saved.some(x=>x[0]===p[0])){S.saved.unshift([p[0],p[1]]);S.saved=S.saved.slice(0,200);save()}toast("Saved to your phrases")});
+  r.append(lb,sb,sv,sc);c.append(r,hd);return c;
+}
+/* ---------- me ---------- */
+function renderMe(){
+  const st=$("stats");st.textContent="";
+  [[streak(),"day streak"],[Math.min(10,Math.floor(secsToday()/60))+"/10","minutes today"],[Object.keys(S.done).length+"/45","days finished"],[Math.round(Object.values(S.secs).reduce((a,b)=>a+b,0)/60),"total minutes"],[S.words,"words spoken"],[S.saved.length,"phrases saved"]].forEach(([n,l])=>{const c=el("div","stat");c.append(el("b",null,String(n)),el("span",null,l));st.append(c)});
+  const sv=$("saved");sv.textContent="";
+  if(!S.saved.length)sv.append(el("div","empty","Tap Save on any phrase to keep it here."));
+  S.saved.slice(0,60).forEach((p,i)=>{const c=el("div","item");c.append(el("div","b",p[0]));if(p[1])c.append(el("div","te note",p[1]));
+    const r=el("div","row");r.style.marginTop="8px";const l=el("button",null,"Listen");l.addEventListener("click",()=>speak(p[0]));
+    const x=el("button","ghost","Remove");x.addEventListener("click",()=>{S.saved.splice(i,1);save();renderMe()});r.append(l,x);c.append(r);sv.append(c)});
+  $("sName").value=S.name;$("sLevel").value=S.level;$("sTe").value=S.te;$("sRate").value=S.rate;
+  $("syncNote").textContent="Your progress is saved in this browser on this device. Clearing your browser data will erase it.";
+}
+$("saveSet").addEventListener("click",()=>{S.name=$("sName").value.trim().slice(0,40);S.level=$("sLevel").value;S.te=$("sTe").value;S.rate=$("sRate").value;save();toast("Settings saved")});
+let resetArm=false;
+$("resetBtn").addEventListener("click",()=>{if(!resetArm){resetArm=true;$("resetBtn").textContent="Tap again to erase all progress";setTimeout(()=>{resetArm=false;$("resetBtn").textContent="Start over"},4000);return}
+  const keep={name:S.name,level:S.level,te:S.te,rate:S.rate,welcomed:true};S=Object.assign(fresh(),keep);save();resetArm=false;$("resetBtn").textContent="Start over";toast("Progress cleared");renderMe()});
+
+/* ---------- welcome ---------- */
+function welcome(){
+  if(S.welcomed)return;const w=$("welcome");$("wName").value=S.name;
+  try{w.showModal()}catch(e){return}
+  $("wGo").onclick=()=>{S.name=$("wName").value.trim().slice(0,40);S.level=$("wLevel").value;S.welcomed=true;save();w.close();renderToday()};
+}
+
+/* ---------- voice help wiring ---------- */
+document.querySelectorAll(".vlink").forEach(b=>b.addEventListener("click",voiceHelp));
+$("vclose").addEventListener("click",()=>$("vhelp").close());
+/* ---------- start ---------- */
+if(!window.speechSynthesis||typeof SpeechSynthesisUtterance==="undefined")noAudio=true;
+if(!SR)noMic=true;
+renderBanner();
+renderHeader();go("today");welcome();
+}
+</script>
+</body>
+</html>
