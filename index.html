@@ -446,7 +446,7 @@ const SCR=window.SCRIPTS||{};
 function renderTalk(){
   const s=$("scen");if(!s.childElementCount){Object.entries(SC).forEach(([k,v])=>{if(!SCR[k])return;const b=el("button",null,v[0]);b.dataset.k=k;b.addEventListener("click",()=>{scen=k;startChat(null)});s.append(b)})}
   if(!SCR[scen])scen="intro";
-  s.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===scen));
+  s.querySelectorAll("button").forEach(b=>{const on=b.dataset.k===scen;b.setAttribute("aria-pressed",on);if(on&&b.scrollIntoView)try{b.scrollIntoView({block:"nearest",inline:"center"})}catch(e){}});
   $("talkTitle").textContent=(chatDay?"Day "+chatDay+": ":"")+SC[scen][0];
   if(!chat.length)startChat(chatDay);else drawLog();
 }
@@ -504,7 +504,7 @@ const PH=window.PHRASES||[];
 const CATS=[...new Set(PH.map(p=>p.c))];
 function renderSay(){
   const cs=$("cats");if(!cs.childElementCount){CATS.forEach(c=>{const b=el("button",null,c);b.dataset.c=c;b.addEventListener("click",()=>{sayCat=c;$("teIn").value="";renderSay()});cs.append(b)})}
-  const q=$("teIn").value.trim().toLowerCase();
+  let q=$("teIn").value.trim().toLowerCase();if(q.length<2)q="";
   cs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",!q&&b.dataset.c===sayCat));
   let list;
   if(!q)list=PH.filter(p=>p.c===sayCat);
