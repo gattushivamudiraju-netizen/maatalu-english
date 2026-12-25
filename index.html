@@ -42,7 +42,7 @@ main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .view{display:none;max-width:760px;margin:0 auto;padding:16px 16px 28px}
 .view.on{display:block}
 #talk.on{display:flex;flex-direction:column;height:100%;padding-bottom:0}
-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);background:var(--bg);flex:none;padding-bottom:env(safe-area-inset-bottom)}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:var(--bg);flex:none;padding-bottom:env(safe-area-inset-bottom)}
 nav button{background:none;border-radius:0;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;color:var(--mut);padding:4px}
 nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav button[aria-selected=true]{color:var(--teal);font-weight:700}
@@ -107,6 +107,10 @@ label{display:block;font-weight:600;margin:12px 0 6px;font-size:15px}
 .honest{border-left:4px solid var(--gold);padding:4px 0 4px 12px;margin:20px 0;color:var(--mut)}
 .opt{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
 .opt .en{font-size:18px;font-weight:600}
+.ans{align-self:stretch;background:var(--gold2);border-radius:14px;padding:10px 14px;font-size:15px}
+.ans .a{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:6px;font-weight:600}
+.ans .a button{min-height:34px;padding:0 10px;font-size:13px;flex:none}
+.ans .te{margin-top:6px}
 dialog{border:0;border-radius:18px;padding:20px;max-width:440px;width:calc(100% - 32px);background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.5)}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;z-index:9}
@@ -136,6 +140,31 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
     <div class="lesson" id="lesson"></div>
   </section>
 
+  <section class="view" id="talk" aria-label="Talk">
+    <div class="top">
+      <h2 id="talkTitle">Talk</h2>
+      <button class="ghost" id="ideaBtn">Ideas</button>
+      <button class="ghost" id="newBtn">Restart</button>
+    </div>
+    <p class="note" style="margin:6px 0 0">Practice script: the other person's lines are fixed, not live AI. Answer out loud in your own words, then compare with natural answers.</p>
+    <div class="scen" id="scen" role="group" aria-label="Role-play"></div>
+    <div id="log" aria-live="polite"></div>
+    <div class="bar">
+      <button class="mic" id="micBtn" aria-label="Speak"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <textarea id="msgIn" rows="1" placeholder="Speak or type your answer in English…" aria-label="Your answer"></textarea>
+      <button class="pri send" id="sendBtn">Send</button>
+    </div>
+  </section>
+
+  <section class="view" id="say" aria-label="Telugu to English">
+    <h2 style="font-size:32px;margin:6px 0 4px">Say it in English</h2>
+    <p class="te note" style="margin-top:0">మీరు చెప్పాలనుకున్నది తెలుగులో లేదా ఇంగ్లీష్ అక్షరాల్లో వెతకండి (ఉదా: లేట్, selavu, refund). సహజమైన ఇంగ్లీష్ వాక్యాలు చూపిస్తాను.</p>
+    <input id="teIn" class="te" placeholder="ఉదా: రేపు లేట్ / repu late / leave" aria-label="Search phrases" autocomplete="off">
+    <p class="note" id="teMsg" style="margin:8px 0 0">This is a built-in phrasebook, not live translation.</p>
+    <div class="scen" id="cats" role="group" aria-label="Topics"></div>
+    <div id="teOut"></div>
+  </section>
+
   <section class="view" id="me" aria-label="Progress">
     <h2 style="font-size:32px;margin:6px 0 10px">Your progress</h2>
     <div class="stats" id="stats"></div>
@@ -158,6 +187,8 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 
 <nav role="tablist">
   <button role="tab" data-v="today" aria-selected="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Today</button>
+  <button role="tab" data-v="talk" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Talk</button>
+  <button role="tab" data-v="say" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c-1 4-4 7-7 8M13 21l4-10 4 10M14.5 17h5"/></svg>తెలుగు→EN</button>
   <button role="tab" data-v="me" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</button>
 </nav>
 
@@ -186,6 +217,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 
 <div class="toast" id="toast" role="status"></div>
 
+<script src="talk.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -263,7 +295,7 @@ const KEY="maatalu-v1";
 const fresh=()=>({v:1,name:"",level:"beginner",te:"te",rate:"0.9",welcomed:false,done:{},best:{},turns:{},dates:[],secs:{},words:0,mistakes:[],saved:[],extra:{},updated:0});
 let S=fresh();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(fresh(),JSON.parse(raw))}catch(e){}
-let view="today",selDay=null,scen="intro",chat=[],busy=false;
+let view="today",selDay=null,scen="intro",chat=[],busy=false,step=0,chatDay=null,sayCat="Daily life";
 
 
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
@@ -353,7 +385,7 @@ setInterval(()=>{
 function go(v){
   view=v;document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id===v));
   document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
-  if(v==="me")renderMe();if(v==="today")renderToday();
+  if(v==="me")renderMe();if(v==="today")renderToday();if(v==="talk")renderTalk();if(v==="say")renderSay();
   $("main").scrollTop=0;
 }
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.v)));
@@ -381,23 +413,14 @@ function renderToday(){
   L.append(el("p","note","Tap Listen, then Speak and say the sentence. Aim for 80% or more."));
   const all=ph.map(p=>[fill(p[0]),fill(p[1])]).concat(S.extra[d]||[]);
   all.forEach((p,i)=>L.append(phraseCard(p,d,i)));
-  L.append(el("h3","step","2. Practise the role-play"));
+  L.append(el("h3","step","2. Talk"));
   const sct=SC[sc];
-  L.append(el("p",null,"Role-play: "+sct[0]+". The other person speaks first. Tap Listen, then tap Answer and reply out loud in English. Try to give 6 answers, a different one each time."));
+  L.append(el("p",null,"Role-play: "+sct[0]+". Answer out loud 6 times. After each answer you see natural ways to say it, with a tip in Telugu."));
   const turns=S.turns[d]||0;
-  const rc=el("div","phr");rc.append(el("div","en",fill(sct[3])));rc.append(el("div","tr te",sct[1]));
-  const rr=el("div","row");const rl=el("button",null,"Listen");rl.addEventListener("click",()=>speak(fill(sct[3])));
-  const ra=el("button","pri","Answer");const rs=el("span","score","Answers: "+Math.min(turns,6)+"/6");const rh=el("div","heard");
-  ra.addEventListener("click",()=>micStart({
-    state:on=>{ra.textContent=on?"Stop":"Answer";ra.classList.toggle("gold",on)},
-    partial:t=>{rh.textContent="Heard: "+t},
-    done:t=>{if(!t)return;rh.textContent="Heard: "+t;S.turns[d]=(S.turns[d]||0)+1;rs.textContent="Answers: "+Math.min(S.turns[d],6)+"/6";practised(t.split(/\s+/).length)}
-  }));
-  rr.append(rl,ra,rs);rc.append(rr,rh);L.append(rc);
-  L.append(el("p","note","The AI conversation partner is only in the Claude version of this app, so here you practise answering on your own."));
+  const tb=el("button","pri","Start talking ("+Math.min(turns,6)+"/6 turns)");tb.addEventListener("click",()=>{scen=sc;startChat(d);go("talk");speak(chat[0].t)});L.append(tb);
   L.append(el("h3","step","3. Finish the day"));
   const passed=all.slice(0,3).filter((p,i)=>(S.best[d+":"+i]||0)>=80).length;
-  L.append(el("p","note","Phrases passed: "+passed+" of 3. Role-play answers: "+Math.min(turns,6)+" of 6."));
+  L.append(el("p","note","Phrases passed: "+passed+" of 3. Talk turns: "+Math.min(turns,6)+" of 6."));
   const fin=el("button",S.done[d]?"ghost":"gold",S.done[d]?"Day "+d+" finished. Mark as not done":"Mark Day "+d+" as done");
   fin.addEventListener("click",()=>{if(S.done[d])delete S.done[d];else{S.done[d]=today();practised(0);toast(d===45?"You finished all 45 days. Keep talking every day!":"Day "+d+" done. See you tomorrow!");selDay=null}save();renderToday()});
   L.append(fin);
@@ -418,6 +441,87 @@ function phraseCard(p,d,i){
   sv.addEventListener("click",()=>{if(!S.saved.some(x=>x[0]===p[0])){S.saved.unshift([p[0],p[1]]);S.saved=S.saved.slice(0,200);save()}toast("Saved to your phrases")});
   r.append(lb,sb,sv,sc);c.append(r,hd);return c;
 }
+/* ---------- talk: practice scripts (not live AI) ---------- */
+const SCR=window.SCRIPTS||{};
+function renderTalk(){
+  const s=$("scen");if(!s.childElementCount){Object.entries(SC).forEach(([k,v])=>{if(!SCR[k])return;const b=el("button",null,v[0]);b.dataset.k=k;b.addEventListener("click",()=>{scen=k;startChat(null)});s.append(b)})}
+  if(!SCR[scen])scen="intro";
+  s.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===scen));
+  $("talkTitle").textContent=(chatDay?"Day "+chatDay+": ":"")+SC[scen][0];
+  if(!chat.length)startChat(chatDay);else drawLog();
+}
+function startChat(d){
+  if(!SCR[scen])scen="intro";
+  chatDay=d;step=0;chat=[{r:"ai",t:fill(SCR[scen][0].p)}];
+  if(view==="talk"){renderTalk();speak(chat[0].t)}
+}
+function answerCard(m,title){
+  const f=el("div","ans");f.append(el("strong",null,title));
+  m.ans.forEach(a=>{const row=el("div","a");row.append(el("span",null,a));const bs=el("span");
+    const l=el("button","ghost","Listen");l.addEventListener("click",()=>speak(a));
+    const sv=el("button","ghost","Save");sv.addEventListener("click",()=>{if(!S.saved.some(x=>x[0]===a)){S.saved.unshift([a,m.t||""]);S.saved=S.saved.slice(0,200);save()}toast("Saved to your phrases")});
+    bs.append(l," ",sv);row.append(bs);f.append(row)});
+  if(m.t&&S.te==="te")f.append(el("div","te",m.t));
+  return f;
+}
+function drawLog(){
+  const log=$("log");log.textContent="";
+  for(const m of chat){
+    if(m.r==="fix"){log.append(answerCard(m,"Natural ways to say it:"));continue}
+    if(m.r==="idea"){log.append(answerCard(m,"Ideas for your answer:"));continue}
+    if(m.r==="end"){const e=el("div","fix");e.append(el("div",null,"Role-play finished. Well done! Try it again, or pick another one above."));
+      const rr=el("div","row");rr.style.marginTop="8px";const again=el("button","pri","Practise again");again.addEventListener("click",()=>startChat(chatDay));rr.append(again);e.append(rr);log.append(e);continue}
+    const b=el("div","msg "+m.r,m.t);
+    if(m.r==="ai"){const sb=el("button","say","Listen");sb.addEventListener("click",()=>speak(m.t));b.append(el("br"));b.append(sb)}
+    log.append(b);
+  }
+  log.scrollTop=log.scrollHeight;
+}
+function send(text){
+  text=text.trim();if(!text)return;const sc=SCR[scen];if(!sc||step>=sc.length)return;
+  const cur=sc[step];chat.push({r:"me",t:text});$("msgIn").value="";
+  if(chatDay){S.turns[chatDay]=(S.turns[chatDay]||0)+1}
+  practised(text.split(/\s+/).length);
+  chat.push({r:"fix",ans:cur.a.map(fill),t:cur.t});
+  step++;
+  if(step<sc.length){const nx=fill(sc[step].p);chat.push({r:"ai",t:nx});drawLog();setTimeout(()=>speak(nx),400)}
+  else{chat.push({r:"end"});drawLog()}
+  save();
+}
+$("sendBtn").addEventListener("click",()=>send($("msgIn").value));
+$("msgIn").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send($("msgIn").value)}});
+$("micBtn").addEventListener("click",()=>micStart({
+  state:on=>{$("micBtn").classList.toggle("on",on);$("micBtn").setAttribute("aria-label",on?"Stop":"Speak")},
+  partial:t=>{$("msgIn").value=t},
+  done:t=>{if(t)send(t)}
+}));
+$("newBtn").addEventListener("click",()=>startChat(chatDay));
+$("ideaBtn").addEventListener("click",()=>{const sc=SCR[scen];if(!sc||step>=sc.length){toast("This role-play is finished. Tap Restart to try again.");return}
+  const last=chat[chat.length-1];if(last&&last.r==="idea")return;chat.push({r:"idea",ans:sc[step].a.map(fill),t:sc[step].t});drawLog()});
+
+/* ---------- telugu to english: built-in phrasebook ---------- */
+const PH=window.PHRASES||[];
+const CATS=[...new Set(PH.map(p=>p.c))];
+function renderSay(){
+  const cs=$("cats");if(!cs.childElementCount){CATS.forEach(c=>{const b=el("button",null,c);b.dataset.c=c;b.addEventListener("click",()=>{sayCat=c;$("teIn").value="";renderSay()});cs.append(b)})}
+  const q=$("teIn").value.trim().toLowerCase();
+  cs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",!q&&b.dataset.c===sayCat));
+  let list;
+  if(!q)list=PH.filter(p=>p.c===sayCat);
+  else{const ws=q.replace(/[^\p{L}\p{M}\p{N}\s]/gu," ").split(/\s+/).filter(w=>w.length>1);
+    list=PH.map(p=>{const hay=(p.te+" "+p.k+" "+p.en.join(" ")).toLowerCase();let sc=hay.includes(q)?5:0;for(const w of ws)if(hay.includes(w))sc++;return [sc,p]})
+      .filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,12).map(x=>x[1])}
+  $("teMsg").textContent=q?(list.length?"Closest phrases from the built-in phrasebook:":"No match in the phrasebook. Try one short word, like late, selavu or refund."):"This is a built-in phrasebook, not live translation. Pick a topic or search.";
+  const out=$("teOut");out.textContent="";
+  list.forEach(p=>{const c=el("div","opt");c.append(el("div","te note",p.te));
+    p.en.forEach((e,i)=>{const row=el("div","row");row.style.margin="8px 0 0";row.style.justifyContent="space-between";row.append(el("div","en",e));
+      const bs=el("span");const l=el("button",null,"Listen");l.addEventListener("click",()=>speak(e));
+      const s=el("button","ghost","Save");s.addEventListener("click",()=>{if(!S.saved.some(x=>x[0]===e)){S.saved.unshift([e,p.te]);S.saved=S.saved.slice(0,200);save()}toast("Saved to your phrases")});
+      bs.append(l," ",s);row.append(bs);c.append(row)});
+    out.append(c)});
+}
+$("teIn").addEventListener("input",renderSay);
+
 /* ---------- me ---------- */
 function renderMe(){
   const st=$("stats");st.textContent="";
